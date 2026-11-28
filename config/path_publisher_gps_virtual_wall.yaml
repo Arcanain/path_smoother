@@ -1,0 +1,4 @@
+path_publisher_gps_virtual_wall:
+  ros__parameters:
+    # 経路中心から左側の仮想壁までの距離 [m]
+    wall_offset: 1.0

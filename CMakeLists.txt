@@ -12,6 +12,7 @@ find_package(nav_msgs REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(OpenCV REQUIRED)
 
@@ -159,6 +160,15 @@ ament_target_dependencies(path_publisher_gps
   geometry_msgs
 )
 
+# path_publisher_gps_virtual_wall
+add_executable(path_publisher_gps_virtual_wall src/path_publisher_gps_virtual_wall.cpp)
+ament_target_dependencies(path_publisher_gps_virtual_wall
+  rclcpp
+  nav_msgs
+  geometry_msgs
+  sensor_msgs
+)
+
 # path_publisher_gps
 add_executable(path_publisher_gps_last src/path_publisher_gps_last.cpp)
 ament_target_dependencies(path_publisher_gps_last
@@ -187,6 +197,7 @@ install(TARGETS
   path_publisher
   waypoint_publisher
   path_publisher_gps
+  path_publisher_gps_virtual_wall
   path_publisher_gps_last
   path_publisher_sim
   DESTINATION lib/${PROJECT_NAME}
@@ -201,6 +212,7 @@ include_directories(
 # Install other files
 install(DIRECTORY
   launch
+  config
   DESTINATION share/${PROJECT_NAME}
 )
 install(
