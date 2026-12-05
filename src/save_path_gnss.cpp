@@ -33,7 +33,7 @@ public:
 
         // CSVファイルの初期化
         std::string home_dir = getenv("HOME");
-        std::string file_path = home_dir + "/ros2_ws_dev/src/path_smoother/path/tsukuba_1004_gnss_05.csv";
+        std::string file_path = home_dir + "/ros2_ws/src/path_smoother/path/tsukuba_1205_gnss_resave.csv";
         output_file_.open(file_path);
         if (output_file_.is_open()) {
             output_file_ << "x,y,z,w0,w1,w2,w3\n";
@@ -90,7 +90,10 @@ public:
     private:
         void pose_callback(const geometry_msgs::msg::PoseStamped::SharedPtr msg)
         {
-            double dist = std::sqrt(std::pow(msg->pose.position.x - pre_x, 2) + std::pow(msg->pose.position.y - pre_y, 2));
+            //double dist = std::sqrt(std::pow(msg->pose.position.x - pre_x, 2) + std::pow(msg->pose.position.y - pre_y, 2));
+            const double ref_x = x.empty() ? pre_x : x.back();
+            const double ref_y = y.empty() ? pre_y : y.back();
+            double dist = std::hypot(msg->pose.position.x - ref_x, msg->pose.position.y - ref_y);
             RCLCPP_INFO(this->get_logger(), "x: %lf", msg->pose.position.x);
             RCLCPP_INFO(this->get_logger(), "y: %lf", msg->pose.position.y);
             if (dist > dist_thread) {
